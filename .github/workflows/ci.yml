@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: |
-          uv venv
+          uv venv --clear
           uv pip install "lerobot[dataset] @ git+https://github.com/huggingface/lerobot.git@main" pytest ruff
           uv pip install -e . --no-deps
       - name: Ruff lint & format check
