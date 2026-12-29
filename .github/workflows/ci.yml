@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          uv venv
+          uv pip install "lerobot[dataset] @ git+https://github.com/huggingface/lerobot.git@main" pytest ruff
+          uv pip install -e . --no-deps
+      - name: Ruff lint & format check
+        run: |
+          .venv/bin/ruff check src tests
+          .venv/bin/ruff format --check src tests
+      - name: Run unit tests
+        run: |
+          .venv/bin/pytest tests -v -m "not goosefs"

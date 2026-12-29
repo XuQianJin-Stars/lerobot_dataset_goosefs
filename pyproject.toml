@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot_dataset_goosefs"
+version = "0.1.0"
+description = "External GooseFS storage backend plugin (LeRobot #4576) and fsspec integration for LeRobot datasets."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "forwardxu", email = "forwardxu@apache.org" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = ["lerobot", "goosefs", "fsspec", "robotics", "datasets", "storage"]
+
+dependencies = [
+    "lerobot[dataset]>=0.7.0",
+    "fsspec>=2024.2.0",
+    "goosefs>=0.2.2,<1.0.0",
+]
+
+[project.optional-dependencies]
+opendal = [
+    "opendal>=0.45.0,<1.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.14.1",
+    "build>=1.2",
+    "twine>=5.1",
+]
+
+[project.entry-points."fsspec.specs"]
+gfs = "lerobot_dataset_goosefs.fsspec_fs:GoosefsFsspecFileSystem"
+goosefs = "lerobot_dataset_goosefs.fsspec_fs:GoosefsFsspecFileSystem"
+
+[project.scripts]
+lerobot-goosefs-convert = "lerobot_dataset_goosefs.convert:main"
+
+[project.urls]
+homepage = "https://github.com/XuQianJin-Stars/lerobot_dataset_goosefs"
+repository = "https://github.com/XuQianJin-Stars/lerobot_dataset_goosefs"
+issues = "https://github.com/XuQianJin-Stars/lerobot_dataset_goosefs/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "goosefs: integration tests requiring a live GooseFS Master/Worker cluster",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
